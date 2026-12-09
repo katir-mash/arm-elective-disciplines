@@ -1,0 +1,68 @@
+digraph UC { rankdir=LR; graph [fontname="DejaVu Sans", nodesep=0.25, ranksep=1.6];
+ node [fontname="DejaVu Sans", fontsize=11]; edge [color="#5a6a85", arrowhead=none];
+ A [shape=none, image="", label="☺\nӘкімші", fontsize=13];
+ M [shape=none, image="", label="☺\nЭлективтерге
+жауапты маман", fontsize=13];
+ T [shape=none, image="", label="☺\nОқытушы", fontsize=13];
+ S [shape=none, image="", label="☺\nСтудент", fontsize=13];
+ subgraph cluster_sys { label="АРМ «Элективті пәндерге жауапты маман»"; style="rounded"; color="#1f5fbf"; fontsize=14;
+  u1 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Жүйеге кіру
+(авторизация)"];
+  u2 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Пайдаланушылар мен
+рөлдерді басқару"];
+  u3 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Анықтамалықтарды
+жүргізу"];
+  u4 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Әрекеттер журналын
+қарау"];
+  u5 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Элективті пәнді
+каталогқа ұсыну"];
+  u6 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Каталогты келісу
+және бекіту"];
+  u7 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Тіркеу науқанын
+ашу / жабу"];
+  u8 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Өтінімдерді қарау
+(растау/қабылдамау)"];
+  u9 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Ағындарды
+қалыптастыру"];
+  u10 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Студенттерді
+қайта бөлу"];
+  u11 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Оқытушыны ағынға
+тағайындау"];
+  u12 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Есептер құру
+және экспорттау"];
+  u13 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Каталогты қарау"];
+  u14 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Пән таңдау
+(басымдықпен)"];
+  u15 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Өтінімді
+қайтарып алу"];
+  u16 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Өз ағындарын
+қарау"];
+  u17 [shape=ellipse, style=filled, fillcolor="#eaf1fc", color="#1f5fbf", label="Деректерді тексеру
+(валидация)"];
+ }
+ A -> u1;
+ A -> u2;
+ A -> u3;
+ A -> u4;
+ A -> u12;
+ M -> u1;
+ M -> u6;
+ M -> u7;
+ M -> u8;
+ M -> u9;
+ M -> u10;
+ M -> u11;
+ M -> u12;
+ M -> u5;
+ T -> u1;
+ T -> u5;
+ T -> u13;
+ T -> u16;
+ S -> u1;
+ S -> u14;
+ S -> u15;
+ S -> u13;
+ u14 -> u17 [style=dashed, arrowhead=vee, label="«include»", fontsize=9];
+ u5 -> u17 [style=dashed, arrowhead=vee, label="«include»", fontsize=9];
+ u10 -> u9 [style=dashed, arrowhead=vee, label="«extend»", fontsize=9];
+}

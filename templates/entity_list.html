@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_sort.html" import th %}
+{% block title %}{{ ent.title }}{% endblock %}
+{% block heading %}{{ ent.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-head">
+    {% set show_archived = true %}{% include "_filters.html" %}
+    {% if can_edit %}<a class="btn primary" href="{{ url_for('entity_form', entity=entity) }}">+ Жаңа {{ ent.single }}</a>{% endif %}
+  </div>
+  <table class="table">
+    <thead><tr>{% for c, l in ent.columns %}{{ th(c, l) }}{% endfor %}{% if can_edit %}<th class="right">Әрекеттер</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr class="{{ 'archived' if r.is_archived }}">
+      {% for c, l in ent.columns %}
+        <td>{% if ent.badge == c %}<span class="badge {{ r[c]|badge }}">{{ r[c] }}</span>{% else %}{{ r[c] if r[c] is not none else '—' }}{% endif %}</td>
+      {% endfor %}
+      {% if can_edit %}
+        <td class="right nowrap">
+        {% if entity == 'semesters' and not r.is_archived %}
+          {% for act, label, st in [('open','Тіркеуді ашу','Жоспарланған'),('close','Тіркеуді жабу','Тіркеу ашық'),('confirm_all','Барлығын растау','Тіркеу жабық'),('form','Ағындарды құру','Тіркеу жабық'),('reopen','Қайта ашу','Тіркеу жабық'),('redistribute','Қайта бөлу','Ағындар қалыптастырылды'),('finish','Аяқтау','Ағындар қалыптастырылды')] %}
+            {% if r.status == st %}<form method="post" action="{{ url_for('semester_action', sid=r.id, action=act) }}" class="inline"><button class="btn sm {{ 'primary' if act in ('open','form') }}">{{ label }}</button></form>{% endif %}
+          {% endfor %}
+        {% endif %}
+          <a class="btn sm" href="{{ url_for('entity_form', entity=entity, rid=r.id) }}">Өзгерту</a>
+          <form method="post" action="{{ url_for('entity_archive', entity=entity, rid=r.id) }}" class="inline">
+            <button class="btn sm ghost">{{ 'Қалпына келтіру' if r.is_archived else 'Мұрағатқа' }}</button></form>
+        </td>
+      {% endif %}
+      </tr>
+    {% else %}<tr><td colspan="20" class="muted center">Жазбалар табылмады</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <div class="muted small">Барлығы: {{ rows|length }} жазба</div>
+</div>
+{% endblock %}

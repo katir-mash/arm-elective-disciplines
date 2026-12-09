@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block heading %}Қате {{ code }}{% endblock %}
+{% block content %}<div class="card empty"><h2>{{ code }}</h2><p>{{ msg }}</p><a class="btn" href="{{ url_for('dashboard') }}">Басты бетке</a></div>{% endblock %}
+{% block bare %}<div class="card empty"><h2>{{ code }}</h2><p>{{ msg }}</p><a href="{{ url_for('login') }}">Кіру</a></div>{% endblock %}

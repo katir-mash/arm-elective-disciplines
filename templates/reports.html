@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Есептер{% endblock %}
+{% block heading %}Есептер мен талдау{% endblock %}
+{% block content %}
+<div class="cards">
+{% for code, name in reports %}
+  <a class="card report-tile" href="{{ url_for('reports', code=code) }}"><span class="num">Е-{{ loop.index }}</span><h4>{{ name }}</h4><small class="muted">Семестр бойынша · экранда көру, CSV/Excel экспорты, басып шығару</small></a>
+{% endfor %}
+</div>
+{% endblock %}

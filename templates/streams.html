@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_sort.html" import th %}
+{% block title %}Ағындар{% endblock %}
+{% block heading %}{{ 'Менің ағындарым' if me.role=='teacher' else 'Элективті пәндер бойынша ағындар' }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-head">{% include "_filters.html" %}</div>
+  <table class="table">
+    <thead><tr>{{ th('name','Ағын') }}{{ th('discipline','Пән') }}{{ th('course','Курс') }}<th>Семестр</th>{{ th('teacher','Оқытушы') }}{{ th('n','Толымдылық') }}{{ th('status','Күйі') }}<th></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr><td class="mono"><b>{{ r.name }}</b></td><td>{{ r.discipline }}</td><td>{{ r.course }}</td><td>{{ r.semester }}</td><td>{{ r.teacher or '—' }}</td>
+      <td><div class="mini-bar"><div style="width: {{ (r.n * 100 / r.capacity)|round }}%"></div></div> {{ r.n }} / {{ r.capacity }}</td>
+      <td><span class="badge {{ r.status|badge }}">{{ r.status }}</span></td>
+      <td class="right"><a class="btn sm" href="{{ url_for('stream_view', sid=r.id) }}">Құрамы</a></td></tr>
+    {% else %}<tr><td colspan="8" class="muted center">Ағындар жоқ</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Басқару тақтасы{% endblock %}
+{% block heading %}Басқару тақтасы{% endblock %}
+{% block content %}
+{% if sem %}
+<div class="card semester-banner">
+  <div><small>Ағымдағы науқан</small><h2>{{ sem.academic_year }} оқу жылы, {{ sem.term }}-семестр</h2>
+  <span>Тіркеу мерзімі: <b>{{ sem.reg_start }}</b> — <b>{{ sem.reg_end }}</b> · студентке ең көбі {{ sem.max_choices }} пән</span></div>
+  <span class="badge {{ sem.status|badge }} lg">{{ sem.status }}</span>
+</div>
+{% endif %}
+<div class="kpis">
+  <div class="kpi"><small>Каталогтағы пәндер</small><b>{{ kpi.catalog }}</b><span>бекітілген: {{ kpi.approved }}</span></div>
+  <div class="kpi"><small>Келісуді күтеді</small><b>{{ kpi.review }}</b><span>каталог позициясы</span></div>
+  <div class="kpi"><small>Өтінімдер</small><b>{{ kpi.apps }}</b><span>қаралмаған: {{ kpi.pending }}</span></div>
+  <div class="kpi"><small>Таңдау жасаған студенттер</small><b>{{ kpi.chosen }} / {{ kpi.students }}</b>
+    <span>{{ (kpi.chosen * 100 / (kpi.students or 1))|round(1) }}% қамту</span></div>
+  <div class="kpi"><small>Ағындар</small><b>{{ kpi.streams }}</b><span>құрылған</span></div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <h3>Пәндерге сұраныс (өтінім саны)</h3>
+    {% for r in top %}
+    <div class="bar-row"><span class="bar-label" title="{{ r.name }}">{{ r.name }}</span>
+      <div class="bar-track"><div class="bar {{ 'low' if r.n < r.min_students }}" style="width: {{ (r.n * 100 / maxn)|round }}%"></div>
+      <i class="min-mark" style="left: {{ [r.min_students * 100 / maxn, 100]|min }}%"></i></div><b>{{ r.n }}</b></div>
+    {% else %}<p class="muted">Деректер жоқ</p>{% endfor %}
+    <p class="muted small">Қызыл — минималды топ көлеміне ({{ 'мин.' }}) жетпеген пәндер; сызық — минимум шегі.</p>
+  </div>
+  <div class="card">
+    <h3>Соңғы әрекеттер</h3>
+    <ul class="timeline">
+    {% for l in recent %}<li><b>{{ l.action }}</b> <span class="muted">{{ l.details or '' }}</span><small>{{ l.created_at }} · {{ l.full_name or 'жүйе' }}</small></li>{% endfor %}
+    </ul>
+  </div>
+</div>
+<div class="card quick">
+  <h3>Жылдам әрекеттер</h3>
+  <a class="btn primary" href="{{ url_for('catalog_form') }}">+ Каталогқа пән қосу</a>
+  <a class="btn" href="{{ url_for('applications', status='Жіберілді') }}">Қаралмаған өтінімдер</a>
+  <a class="btn" href="{{ url_for('entity_list', entity='semesters') }}">Тіркеу науқанын басқару</a>
+  <a class="btn" href="{{ url_for('reports') }}">Есептер</a>
+</div>
+{% endblock %}

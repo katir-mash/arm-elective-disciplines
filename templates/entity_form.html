@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ ent.title }}{% endblock %}
+{% block heading %}{{ ent.title }}: {{ 'өзгерту' if rid else 'жаңа ' ~ ent.single }}{% endblock %}
+{% block content %}
+<form class="card form" method="post" novalidate>
+  {% for name, label, typ, req, options in fields %}
+  <label class="{{ 'full' if typ == 'textarea' }}"><span>{{ label }}{% if req %} <i class="req">*</i>{% endif %}</span>
+    {% set v = values.get(name) %}
+    {% if options is not none %}
+      <select name="{{ name }}"><option value="">— таңдаңыз —</option>
+      {% for ov, ot in options %}<option value="{{ ov }}" {{ 'selected' if v is not none and v|string == ov|string }}>{{ ot }}</option>{% endfor %}</select>
+    {% elif typ == 'textarea' %}<textarea name="{{ name }}" rows="4">{{ v or '' }}</textarea>
+    {% else %}<input name="{{ name }}" value="{{ v if v is not none else '' }}"
+       type="{{ {'date':'date','int':'number','email':'email'}.get(typ, 'text') }}" {{ 'step=0.01' if typ=='float' }}
+       placeholder="{{ {'year':'2026-2027','email':'name@univ.kz','code':'мысалы: CS-401'}.get(typ, '') }}">
+    {% endif %}
+  </label>
+  {% endfor %}
+  <div class="actions full"><button class="btn primary">Сақтау</button>
+  <a class="btn ghost" href="{{ url_for('entity_list', entity=entity) }}">Болдырмау</a></div>
+</form>
+{% endblock %}

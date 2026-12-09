@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Пайдаланушы{% endblock %}
+{% block heading %}{{ 'Пайдаланушыны өзгерту' if uid else 'Жаңа пайдаланушы' }}{% endblock %}
+{% block content %}
+<form class="card form" method="post" novalidate>
+  <label><span>Логин <i class="req">*</i></span><input name="username" value="{{ values.username or '' }}"></label>
+  <label><span>Аты-жөні <i class="req">*</i></span><input name="full_name" value="{{ values.full_name or '' }}"></label>
+  <label>Құпиясөз {% if not uid %}<i class="req">*</i>{% else %}<small class="muted">(өзгертпеу үшін бос қалдырыңыз)</small>{% endif %}<input name="password" type="password"></label>
+  <label><span>Рөл <i class="req">*</i></span><select name="role_id"><option value="">—</option>{% for r in roles %}<option value="{{ r.id }}" {{ 'selected' if values.role_id|string == r.id|string }}>{{ r.name }}</option>{% endfor %}</select></label>
+  <label>Байланысқан студент<select name="student_id"><option value="">—</option>{% for s in students %}<option value="{{ s.id }}" {{ 'selected' if values.student_id|string == s.id|string }}>{{ s.full_name }}</option>{% endfor %}</select></label>
+  <label>Байланысқан оқытушы<select name="teacher_id"><option value="">—</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if values.teacher_id|string == t.id|string }}>{{ t.full_name }}</option>{% endfor %}</select></label>
+  <label class="chk full"><input type="checkbox" name="is_active" value="1" {{ 'checked' if values.is_active and values.is_active|string != '0' }}> Есептік жазба белсенді</label>
+  <div class="actions full"><button class="btn primary">Сақтау</button><a class="btn ghost" href="{{ url_for('users') }}">Болдырмау</a></div>
+</form>
+{% endblock %}

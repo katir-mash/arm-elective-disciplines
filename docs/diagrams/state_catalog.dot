@@ -1,0 +1,9 @@
+digraph ST { rankdir=LR; graph [fontname="DejaVu Sans"];
+ node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eaf1fc", color="#1f5fbf"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#43506a"];
+ s [shape=circle, label="", width=0.2, style=filled, fillcolor=black];
+ s -> "Жоба" -> "Келісуде" [label="жіберу"]; "Келісуде" -> "Бекітілді" [label="бекіту"];
+ "Келісуде" -> "Қабылданбады" [label="қабылдамау"]; "Қабылданбады" -> "Келісуде" [label="қайта жіберу"];
+ "Бекітілді" -> "Жоба" [label="жобаға қайтару", style=dashed];
+ "Бекітілді" -> "Ағын құрылды" [label="өтінім ≥ мин."]; "Бекітілді" -> "Ашылмады" [label="өтінім < мин."];
+}

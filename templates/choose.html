@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Пән таңдау{% endblock %}
+{% block heading %}Элективті пәндерді таңдау{% endblock %}
+{% block content %}
+<div class="card student-card">
+  <div class="avatar big">{{ student.full_name[:1] }}</div>
+  <div><h3>{{ student.full_name }}</h3><span class="muted">{{ student.student_code }} · {{ student.grp }} тобы · {{ student.course }}-курс · {{ student.program }} {{ student.pname }} · GPA {{ student.gpa }}</span></div>
+  {% if sem %}<div class="right"><span class="badge green lg">Тіркеу ашық</span><br><small>{{ sem.academic_year }}, {{ sem.term }}-семестр · {{ sem.reg_start }} – {{ sem.reg_end }}</small></div>
+  {% else %}<span class="badge gray lg">Тіркеу жабық</span>{% endif %}
+</div>
+<div class="card">
+  <h3>Менің таңдауым</h3>
+  <table class="table"><thead><tr><th>Басымдық</th><th>Пән</th><th>Кредит</th><th>Семестр</th><th>Күйі</th><th>Ағын</th><th>Түсініктеме</th><th></th></tr></thead><tbody>
+  {% for a in mine %}<tr><td><b>{{ a.priority if a.priority < 10 else '—' }}</b></td><td>{{ a.code }} {{ a.name }}</td><td>{{ a.credits }}</td><td>{{ a.semester }}</td>
+    <td><span class="badge {{ a.status|badge }}">{{ a.status }}</span></td><td>{{ a.stream or '—' }}</td><td><small>{{ a.comment or '' }}</small></td>
+    <td class="right">{% if sem and a.status in ('Жіберілді','Расталды') %}<form method="post" class="inline"><button class="btn sm ghost" name="withdraw" value="{{ a.id }}">Қайтарып алу</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="8" class="muted center">Сіз әлі пән таңдаған жоқсыз</td></tr>{% endfor %}</tbody></table>
+</div>
+<h3 class="section-title">Таңдауға қолжетімді пәндер ({{ items|length }})</h3>
+<div class="cards">
+{% for it in items %}
+  <div class="card disc {{ 'chosen' if it.id in chosen }}">
+    <div class="card-head"><span class="mono">{{ it.code }}</span><span class="badge blue">{{ it.credits }} кредит</span></div>
+    <h4>{{ it.name }}</h4>
+    <p class="muted small">{{ it.description or '' }}</p>
+    <div class="small">🏛 {{ it.department }}<br>👤 {{ it.teacher or 'оқытушы кейін тағайындалады' }}<br>🌐 {{ it.language }} · 👥 өтінім: <b>{{ it.apps }}</b> (топ: {{ it.min_students }}–{{ it.max_students }})</div>
+    {% if it.id in chosen %}<div class="chosen-mark">✓ Таңдалды</div>
+    {% elif free %}
+    <form method="post" class="choose-form"><input type="hidden" name="item_id" value="{{ it.id }}">
+      <select name="priority">{% for p in free %}<option value="{{ p }}">{{ p }}-басымдық</option>{% endfor %}</select>
+      <button class="btn primary sm">Таңдау</button></form>
+    {% else %}<div class="muted small">Таңдау лимиті толды</div>{% endif %}
+  </div>
+{% else %}<div class="card muted">Қазір таңдауға қолжетімді пәндер жоқ</div>{% endfor %}
+</div>
+{% endblock %}

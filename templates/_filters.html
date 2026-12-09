@@ -1,0 +1,13 @@
+<form class="toolbar" method="get">
+  <input type="search" name="q" placeholder="Іздеу…" value="{{ request.args.q or '' }}">
+  {% for p, label, options in filters %}
+  <select name="{{ p }}" onchange="this.form.submit()">
+    <option value="">{{ label }}: барлығы</option>
+    {% for v, t in options %}<option value="{{ v }}" {{ 'selected' if request.args.get(p)==v|string }}>{{ t }}</option>{% endfor %}
+  </select>
+  {% endfor %}
+  {% if show_archived %}<label class="chk"><input type="checkbox" name="archived" value="1" {{ 'checked' if request.args.archived=='1' }} onchange="this.form.submit()"> Мұрағатты көрсету</label>{% endif %}
+  <input type="hidden" name="sort" value="{{ request.args.sort or '' }}">
+  <button class="btn">Табу</button>
+  <a class="btn ghost" href="{{ request.path }}">Тазарту</a>
+</form>

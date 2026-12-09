@@ -1,0 +1,6 @@
+{% macro th(col, label) -%}
+{% set cur = request.args.sort or '' %}
+{% set args = request.args.to_dict() %}
+{% set _ = args.update({'sort': ('-' ~ col) if cur == col else col}) %}
+<th><a href="?{{ args|urlencode }}">{{ label }}{% if cur == col %} ▲{% elif cur == '-' ~ col %} ▼{% endif %}</a></th>
+{%- endmacro %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Журнал{% endblock %}
+{% block heading %}Әрекеттер журналы{% endblock %}
+{% block content %}
+<div class="card"><div class="card-head"><form class="toolbar"><input type="search" name="q" value="{{ request.args.q or '' }}" placeholder="Әрекет, объект, пайдаланушы…"><button class="btn">Табу</button></form></div>
+<table class="table"><thead><tr><th>#</th><th>Уақыты</th><th>Пайдаланушы</th><th>Әрекет</th><th>Объект</th><th>Толығырақ</th></tr></thead><tbody>
+{% for l in rows %}<tr><td>{{ l.id }}</td><td><small>{{ l.created_at }}</small></td><td>{{ l.full_name or 'жүйе' }}</td><td>{{ l.action }}</td><td class="mono">{{ l.entity }}#{{ l.entity_id or '' }}</td><td><small>{{ l.details or '' }}</small></td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

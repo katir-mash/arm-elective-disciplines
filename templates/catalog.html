@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_sort.html" import th %}
+{% block title %}Пәндер каталогы{% endblock %}
+{% block heading %}Элективті пәндер каталогы{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-head">{% set show_archived = me.role != 'teacher' %}{% include "_filters.html" %}
+    <a class="btn primary" href="{{ url_for('catalog_form') }}">+ {{ 'Пән ұсыну' if me.role=='teacher' else 'Каталогқа қосу' }}</a></div>
+  <table class="table">
+    <thead><tr>{{ th('code','Коды') }}{{ th('name','Пән') }}{{ th('semester','Семестр') }}{{ th('course','Курс') }}
+      {{ th('credits','Кредит') }}<th>ББ</th>{{ th('teacher','Оқытушы') }}<th>Мин/Макс</th>{{ th('apps','Өтінім') }}{{ th('status','Күйі') }}<th></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr class="{{ 'archived' if r.is_archived }}">
+      <td class="mono">{{ r.code }}</td><td><a href="{{ url_for('catalog_view', cid=r.id) }}"><b>{{ r.name }}</b></a><br><small class="muted">{{ r.department }} · {{ r.language }}</small></td>
+      <td>{{ r.semester }}</td><td>{{ r.course }}</td><td>{{ r.credits }}</td><td><small>{{ r.programs or '—' }}</small></td>
+      <td>{{ r.teacher or '—' }}</td><td>{{ r.min_students }} / {{ r.max_students }}</td>
+      <td><b class="{{ 'text-red' if r.apps < r.min_students and r.status=='Бекітілді' }}">{{ r.apps }}</b></td>
+      <td><span class="badge {{ r.status|badge }}">{{ r.status }}</span></td>
+      <td class="right"><a class="btn sm" href="{{ url_for('catalog_view', cid=r.id) }}">Ашу</a></td>
+    </tr>
+    {% else %}<tr><td colspan="11" class="muted center">Жазбалар табылмады</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <div class="muted small">Барлығы: {{ rows|length }}</div>
+</div>
+{% endblock %}

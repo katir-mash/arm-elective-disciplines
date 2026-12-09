@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}АРМ{% endblock %} — Элективті пәндер</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if me %}
+<aside class="sidebar">
+  <div class="brand"><div class="logo">ЭП</div><div><b>АРМ «Элективтер»</b><small>Элективті пәндерге жауапты маман</small></div></div>
+  <nav>
+    {% set r = me.role %}
+    {% if r in ('admin','manager') %}<a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint=='dashboard' }}">📊 Басқару тақтасы</a>{% endif %}
+    {% if r == 'student' %}<a href="{{ url_for('choose') }}" class="{{ 'active' if request.endpoint=='choose' }}">✅ Пән таңдау</a>{% endif %}
+    {% if r in ('admin','manager','teacher') %}
+      <div class="nav-h">Элективтер</div>
+      <a href="{{ url_for('catalog') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('catalog') }}">📚 Пәндер каталогы</a>
+      {% if r in ('admin','manager') %}
+      <a href="{{ url_for('entity_list', entity='semesters') }}" class="{{ 'active' if request.view_args and request.view_args.get('entity')=='semesters' }}">🗓 Тіркеу науқаны</a>
+      <a href="{{ url_for('applications') }}" class="{{ 'active' if request.endpoint=='applications' }}">📝 Студент өтінімдері</a>
+      {% endif %}
+      <a href="{{ url_for('streams') }}" class="{{ 'active' if request.endpoint in ('streams','stream_view') }}">👥 {{ 'Менің ағындарым' if r=='teacher' else 'Ағындар' }}</a>
+      {% if r in ('admin','manager') %}<a href="{{ url_for('reports') }}" class="{{ 'active' if request.endpoint=='reports' }}">📈 Есептер</a>{% endif %}
+      <div class="nav-h">Анықтамалықтар</div>
+      {% for key in ['disciplines','departments','programs','groups','students','teachers'] %}
+        {% if r in ENTITIES[key].roles_view %}
+        <a href="{{ url_for('entity_list', entity=key) }}" class="{{ 'active' if request.view_args and request.view_args.get('entity')==key }}">▸ {{ ENTITIES[key].title }}</a>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if r == 'admin' %}
+      <div class="nav-h">Әкімшілік</div>
+      <a href="{{ url_for('users') }}" class="{{ 'active' if request.endpoint in ('users','user_form') }}">🔐 Пайдаланушылар</a>
+      <a href="{{ url_for('audit') }}" class="{{ 'active' if request.endpoint=='audit' }}">🧾 Әрекеттер журналы</a>
+    {% endif %}
+  </nav>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <h1>{% block heading %}{% endblock %}</h1>
+    <div class="user"><span class="avatar">{{ me.full_name[:1] }}</span><div><b>{{ me.full_name }}</b><small>{{ ROLE_NAMES[me.role] }}</small></div>
+      <a class="btn ghost sm" href="{{ url_for('logout') }}">Шығу</a></div>
+  </header>
+  <section class="content">
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </section>
+</main>
+{% else %}
+  {% block bare %}{% endblock %}
+{% endif %}
+</body>
+</html>

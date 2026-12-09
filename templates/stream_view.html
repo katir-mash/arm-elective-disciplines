@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Ағын {{ sr.name }}{% endblock %}
+{% block heading %}Ағын {{ sr.name }} — {{ sr.discipline }}{% endblock %}
+{% block content %}
+<div class="grid2">
+<div class="card">
+  <div class="card-head"><h3>Ағын туралы</h3><span class="badge {{ sr.status|badge }} lg">{{ sr.status }}</span></div>
+  <dl class="props"><dt>Пән</dt><dd>{{ sr.code }} {{ sr.discipline }} ({{ sr.credits }} кредит)</dd><dt>Семестр</dt><dd>{{ sr.semester }}</dd>
+  <dt>Курс</dt><dd>{{ sr.course }}</dd><dt>Оқытушы</dt><dd>{{ sr.teacher or '—' }}</dd><dt>Толымдылық</dt><dd>{{ students|length }} / {{ sr.capacity }}</dd></dl>
+  <button class="btn ghost" onclick="window.print()">🖨 Тізімді басып шығару</button>
+</div>
+{% if me.role in ('admin','manager') %}
+<div class="card">
+  <h3>Оқытушыны тағайындау</h3>
+  <form method="post" class="form one">
+    <label>Кафедра оқытушысы<select name="teacher_id"><option value="">— таңдаңыз —</option>
+    {% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if t.id == sr.teacher_id }}>{{ t.full_name }} — жүктеме {{ t.load }}/{{ t.max_streams }}</option>{% endfor %}</select></label>
+    <div class="actions"><button class="btn primary">Тағайындау</button>
+    <button class="btn" name="action" value="approve">Ағынды бекіту</button></div>
+  </form>
+</div>
+{% endif %}
+</div>
+<div class="card">
+  <h3>Ағын құрамы ({{ students|length }})</h3>
+  <table class="table"><thead><tr><th>#</th><th>Сынақ кітапшасы</th><th>Аты-жөні</th><th>Топ</th><th>GPA</th><th>E-mail</th></tr></thead><tbody>
+  {% for s in students %}<tr><td>{{ loop.index }}</td><td class="mono">{{ s.student_code }}</td><td>{{ s.full_name }}</td><td>{{ s.grp }}</td><td>{{ s.gpa }}</td><td>{{ s.email or '' }}</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-head">
+    <form class="toolbar" method="get"><select name="semester_id" onchange="this.form.submit()">
+      {% for s in sems %}<option value="{{ s.id }}" {{ 'selected' if s.id == sid }}>{{ s.t }}</option>{% endfor %}</select>
+      <select onchange="location.href=this.value">{% for c, n in reports %}<option value="{{ url_for('reports', code=c, semester_id=sid) }}" {{ 'selected' if c==code }}>{{ n }}</option>{% endfor %}</select>
+    </form>
+    <div><a class="btn" href="{{ url_for('reports', code=code, semester_id=sid, format='csv') }}">⬇ CSV (Excel)</a>
+    <button class="btn ghost" onclick="window.print()">🖨 Басып шығару</button></div>
+  </div>
+  {% if chart_col is not none and rows %}
+  <div class="chart">
+    {% for r in rows[:12] %}<div class="bar-row"><span class="bar-label" title="{{ r[1] }}">{{ r[1] if code != 'streams' else r[0] }}</span>
+      <div class="bar-track"><div class="bar" style="width: {{ ((r[chart_col] or 0) * 100 / maxv)|round }}%"></div></div><b>{{ r[chart_col] }}</b></div>{% endfor %}
+  </div>
+  {% endif %}
+  <table class="table">
+    <thead><tr><th>#</th>{% for h in head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in rows %}<tr><td>{{ loop.index }}</td>{% for v in r %}<td>{% if v in ['Бекітілді','Ашылмады','Ағын құрылды','Қалыптастырылды','Оқытушы тағайындалды'] %}<span class="badge {{ v|badge }}">{{ v }}</span>{% else %}{{ v if v is not none else '—' }}{% endif %}</td>{% endfor %}</tr>
+    {% else %}<tr><td colspan="20" class="muted center">Деректер жоқ</td></tr>{% endfor %}</tbody>
+  </table>
+  <div class="muted small">Жолдар саны: {{ rows|length }}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Каталог позициясы{% endblock %}
+{% block heading %}{{ 'Каталог позициясын өзгерту' if cid else 'Каталогқа элективті пән қосу' }}{% endblock %}
+{% block content %}
+<form class="card form" method="post" novalidate>
+  <label><span>Семестр <i class="req">*</i></span><select name="semester_id"><option value="">— таңдаңыз —</option>
+    {% for s in semesters %}<option value="{{ s.id }}" {{ 'selected' if values.semester_id|string == s.id|string }}>{{ s.t }}</option>{% endfor %}</select></label>
+  <label><span>Элективті пән <i class="req">*</i></span><select name="discipline_id"><option value="">— таңдаңыз —</option>
+    {% for d in disciplines %}<option value="{{ d[0] }}" {{ 'selected' if values.discipline_id|string == d[0]|string }}>{{ d[1] }}</option>{% endfor %}</select></label>
+  <label><span>Курс <i class="req">*</i></span><select name="course"><option value="">—</option>
+    {% for c in [1,2,3,4] %}<option {{ 'selected' if values.course|string == c|string }}>{{ c }}</option>{% endfor %}</select></label>
+  <label>Оқытушы
+    <select name="teacher_id" {{ 'disabled' if me.role=='teacher' }}><option value="">— кейін тағайындалады —</option>
+    {% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if values.teacher_id|string == t.id|string }}>{{ t.t }}</option>{% endfor %}</select></label>
+  <label><span>Топтағы мин. студент <i class="req">*</i></span><input type="number" name="min_students" value="{{ values.min_students }}"></label>
+  <label><span>Топтағы макс. студент <i class="req">*</i></span><input type="number" name="max_students" value="{{ values.max_students }}"></label>
+  <fieldset class="full"><legend>Пәнді таңдауға рұқсат етілген білім беру бағдарламалары</legend>
+    <div class="checks">{% for p in programs %}<label class="chk"><input type="checkbox" name="programs" value="{{ p.id }}" {{ 'checked' if p.id in progs }}> <b>{{ p.code }}</b> {{ p.name }}</label>{% endfor %}</div>
+  </fieldset>
+  <label class="full">Ескертпе<textarea name="note" rows="2">{{ values.note or '' }}</textarea></label>
+  <div class="actions full"><button class="btn primary">Сақтау</button><a class="btn ghost" href="{{ url_for('catalog') }}">Болдырмау</a></div>
+</form>
+{% endblock %}

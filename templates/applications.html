@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_sort.html" import th %}
+{% block title %}Өтінімдер{% endblock %}
+{% block heading %}Студенттердің таңдау өтінімдері{% endblock %}
+{% block content %}
+{% for s in sems %}
+<div class="card semester-banner small-banner">
+  <div><b>{{ s.academic_year }}, {{ s.term }}-семестр</b> — <span class="badge {{ s.status|badge }}">{{ s.status }}</span></div>
+  <form method="post" action="{{ url_for('semester_action', sid=s.id, action='confirm_all') }}" class="inline"><button class="btn primary sm">Барлық жіберілген өтінімдерді растау</button></form>
+</div>
+{% endfor %}
+<div class="card">
+  <div class="card-head">{% include "_filters.html" %}</div>
+  <table class="table">
+    <thead><tr>{{ th('full_name','Студент') }}{{ th('grp','Топ') }}{{ th('gpa','GPA') }}{{ th('discipline','Пән') }}{{ th('priority','Басымдық') }}{{ th('created_at','Күні') }}{{ th('status','Күйі') }}<th class="right">Шешім</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr><td>{{ r.full_name }}<br><small class="muted">{{ r.student_code }}</small></td><td>{{ r.grp }}</td><td>{{ r.gpa }}</td>
+      <td>{{ r.code }} {{ r.discipline }}<br><small class="muted">{{ r.semester }}</small></td><td class="center">{{ r.priority if r.priority < 10 else '—' }}</td>
+      <td><small>{{ r.created_at }}</small></td><td><span class="badge {{ r.status|badge }}">{{ r.status }}</span>{% if r.comment %}<br><small class="muted">{{ r.comment }}</small>{% endif %}</td>
+      <td class="right nowrap">{% if r.status == 'Жіберілді' %}
+        <form method="post" class="inline"><input type="hidden" name="app_id" value="{{ r.id }}"><button class="btn sm primary" name="decision" value="confirm">Растау</button></form>
+        <form method="post" class="inline"><input type="hidden" name="app_id" value="{{ r.id }}"><input name="comment" class="sm-input" placeholder="себебі"><button class="btn sm danger" name="decision" value="reject">Қабылдамау</button></form>
+      {% endif %}</td></tr>
+    {% else %}<tr><td colspan="8" class="muted center">Өтінімдер табылмады</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <div class="muted small">Барлығы: {{ rows|length }}</div>
+</div>
+{% endblock %}

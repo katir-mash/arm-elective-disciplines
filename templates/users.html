@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_sort.html" import th %}
+{% block title %}Пайдаланушылар{% endblock %}
+{% block heading %}Пайдаланушылар және қол жеткізу құқықтары{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-head">
+    <form class="toolbar" method="get"><input type="search" name="q" placeholder="Логин немесе аты-жөні" value="{{ request.args.q or '' }}">
+      <select name="role_id" onchange="this.form.submit()"><option value="">Рөл: барлығы</option>{% for r in roles %}<option value="{{ r.id }}" {{ 'selected' if request.args.role_id == r.id|string }}>{{ r.name }}</option>{% endfor %}</select>
+      <button class="btn">Табу</button></form>
+    <a class="btn primary" href="{{ url_for('user_form') }}">+ Жаңа пайдаланушы</a></div>
+  <table class="table"><thead><tr>{{ th('username','Логин') }}{{ th('full_name','Аты-жөні') }}{{ th('role_name','Рөл') }}{{ th('is_active','Белсенді') }}{{ th('created_at','Құрылған') }}<th></th></tr></thead><tbody>
+  {% for u in rows %}<tr><td class="mono">{{ u.username }}</td><td>{{ u.full_name }}</td><td><span class="badge blue">{{ u.role_name }}</span></td>
+    <td>{{ '✓' if u.is_active else '✗ бұғатталған' }}</td><td><small>{{ u.created_at }}</small></td><td class="right"><a class="btn sm" href="{{ url_for('user_form', uid=u.id) }}">Өзгерту</a></td></tr>{% endfor %}
+  </tbody></table>
+</div>
+<div class="card">
+  <h3>Рөлдер бойынша қол жеткізу матрицасы</h3>
+  <table class="table matrix"><thead><tr><th>Функция</th><th>Әкімші</th><th>Элективтерге жауапты маман</th><th>Оқытушы</th><th>Студент</th></tr></thead><tbody>
+    <tr><td>Пайдаланушылар, журнал</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Анықтамалықтар (кафедра, ББ, топ, студент, оқытушы)</td><td>✓ өңдеу</td><td>көру</td><td>—</td><td>—</td></tr>
+    <tr><td>Элективті пәндер анықтамалығы</td><td>✓</td><td>✓</td><td>көру</td><td>—</td></tr>
+    <tr><td>Каталог: ұсыну / бекіту</td><td>✓ / ✓</td><td>✓ / ✓</td><td>✓ / —</td><td>—</td></tr>
+    <tr><td>Тіркеу науқаны, өтінімдерді қарау</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+    <tr><td>Пән таңдау</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+    <tr><td>Ағындар</td><td>✓</td><td>✓</td><td>өз ағындары</td><td>—</td></tr>
+    <tr><td>Есептер</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+  </tbody></table>
+</div>
+{% endblock %}

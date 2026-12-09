@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Жүйеге кіру{% endblock %}
+{% block bare %}
+<div class="login-wrap">
+  <div class="login-side">
+    <div class="logo big">ЭП</div>
+    <h2>Элективті пәндерге жауапты маманның автоматтандырылған жұмыс орны</h2>
+    <p>Элективті пәндер каталогын қалыптастыру, студенттердің таңдауын тіркеу, ағындарды құру және өтінімдерді талдау.</p>
+  </div>
+  <form class="login-card" method="post">
+    <h3>Жүйеге кіру</h3>
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+    <label>Логин<input name="username" autofocus value="{{ request.form.username }}"></label>
+    <label>Құпиясөз<input name="password" type="password"></label>
+    <button class="btn primary wide">Кіру</button>
+    <div class="hint">Тест есептік жазбалары: <code>admin</code>, <code>manager</code>, <code>teacher1</code>, <code>student1</code> — құпиясөз <code>123456</code></div>
+  </form>
+</div>
+{% endblock %}
