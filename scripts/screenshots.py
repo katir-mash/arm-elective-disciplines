@@ -55,7 +55,7 @@ with sync_playwright() as p:
     shot(page, "20_students_filter", "/ref/students?group_id=2&q=ов")
 
     login(page, "admin")
-    shot(page, "21_users", "/users", full=True)
+    shot(page, "21_users", "/users?role_id=3", full=True)
     page.goto(BASE + "/ref/students/new")
     page.fill("input[name=student_code]", "S2026TEST"); page.fill("input[name=full_name]", "Тест Студент")
     page.select_option("select[name=group_id]", index=1); page.fill("input[name=email]", "test@")
